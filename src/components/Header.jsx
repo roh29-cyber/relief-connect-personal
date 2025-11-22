@@ -61,9 +61,12 @@ const Header = ({ onMenuClick }) => {
 
             {user ? (
               <div className="flex items-center space-x-3">
-                <span className="text-sm text-gray-700 dark:text-gray-300">
-                  Welcome, {user.name}
-                </span>
+                <div className="flex flex-col text-sm text-gray-700 dark:text-gray-300">
+                  <span className="font-medium">{user.name}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    {user.phone ? `+${user.phone}` : (user.email && user.email.endsWith('@phone.local') ? user.email.split('@')[0] : '')}
+                  </span>
+                </div>
                 <button
                   onClick={logout}
                   className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400"

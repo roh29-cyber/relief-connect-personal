@@ -72,8 +72,16 @@ export const AuthProvider = ({ children }) => {
     setShouldPromptLocation(false)
   }
 
+  const updateUserProfile = (updates) => {
+    setUser((prev) => {
+      const next = { ...(prev || {}), ...updates }
+      localStorage.setItem('user', JSON.stringify(next))
+      return next
+    })
+  }
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, register, loading, userLocation, saveUserLocation, shouldPromptLocation, setShouldPromptLocation }}>
+    <AuthContext.Provider value={{ user, login, logout, register, loading, userLocation, saveUserLocation, shouldPromptLocation, setShouldPromptLocation, updateUserProfile }}>
       {children}
     </AuthContext.Provider>
   )

@@ -22,6 +22,9 @@ const Donations = () => {
     availability: '',
     location: ''
   })
+  const [otpSent, setOtpSent] = useState(false)
+  const [otp, setOtp] = useState('')
+  const [phoneVerified, setPhoneVerified] = useState(false)
 
   const campaigns = [
     {
@@ -124,9 +127,37 @@ const Donations = () => {
 
   const handleVolunteerSubmit = (e) => {
     e.preventDefault()
+    // Require phone verification before accepting registration (demo OTP)
+    if (volunteerForm.phone && !phoneVerified) {
+      alert('Please verify your phone number before registering. Click Send OTP and enter the code.')
+      return
+    }
+
     // Handle volunteer registration
-    console.log('Volunteer registration:', volunteerForm)
+    console.log('Volunteer registration:', { ...volunteerForm, phoneVerified })
     alert('Thank you for volunteering! We will contact you soon.')
+  }
+
+  const sendOtpForVolunteer = (e) => {
+    e && e.preventDefault()
+    if (!volunteerForm.phone || volunteerForm.phone.replace(/\D/g, '').length < 10) {
+      alert('Please enter a valid mobile number to receive OTP')
+      return
+    }
+    // In demo, we simply mark OTP as sent and expect code '1234'
+    setOtpSent(true)
+    setPhoneVerified(false)
+    alert('OTP sent (demo). Use code 1234 to verify.')
+  }
+
+  const verifyVolunteerOtp = (e) => {
+    e && e.preventDefault()
+    if (otp === '1234') {
+      setPhoneVerified(true)
+      alert('Phone number verified')
+    } else {
+      alert('Invalid OTP. For demo use 1234')
+    }
   }
 
   const notifyMaterialsByDisaster = (type) => {
@@ -336,12 +367,26 @@ const Donations = () => {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Phone Number
                   </label>
-                  <input
-                    type="tel"
-                    value={volunteerForm.phone}
-                    onChange={(e) => setVolunteerForm({...volunteerForm, phone: e.target.value})}
-                    className="input-field"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="tel"
+                      value={volunteerForm.phone}
+                      onChange={(e) => { setVolunteerForm({...volunteerForm, phone: e.target.value}); setOtpSent(false); setPhoneVerified(false); }}
+                      className="input-field flex-1"
+                      placeholder="e.g. +91 98xxxxxxx"
+                    />
+                    <button onClick={sendOtpForVolunteer} className="btn-outline">Send OTP</button>
+                  </div>
+                  {otpSent && !phoneVerified && (
+                    <div className="mt-2 flex items-center gap-2">
+                      <input type="text" value={otp} onChange={(e) => setOtp(e.target.value)} placeholder="Enter OTP" className="input-field w-40" />
+                      <button onClick={verifyVolunteerOtp} className="btn-primary">Verify</button>
+                      <div className="text-sm text-neutral-500">(demo code: <strong>1234</strong>)</div>
+                    </div>
+                  )}
+                  {phoneVerified && (
+                    <div className="mt-2 text-sm text-green-600">Phone verified ✓</div>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">

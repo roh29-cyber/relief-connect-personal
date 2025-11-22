@@ -25,10 +25,10 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Instructions & Safety', href: '/instructions', icon: Shield },
     { name: 'Donation & Volunteers', href: '/donations', icon: Heart },
     { name: 'AI Assistant', href: '/ai-assistant', icon: MessageCircle },
-    { name: 'Feedback', href: '/feedback', icon: MessageSquare },
-    { name: 'About / Contact', href: '/about', icon: Info },
     { name: 'Live Updates', href: '/live-updates', icon: Radio },
     { name: 'Research Center', href: '/research', icon: BookOpen },
+    { name: 'Feedback', href: '/feedback', icon: MessageSquare },
+    { name: 'About / Contact', href: '/about', icon: Info },
   ]
 
   return (
